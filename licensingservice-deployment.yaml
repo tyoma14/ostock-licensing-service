@@ -1,0 +1,31 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: licensingservice-deployment
+  labels:
+    app: licensingservice
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: licensingservice
+  template:
+    metadata:
+      labels:
+        app: licensingservice
+    spec:
+      containers:
+      - image: docker.io/zheltyshevas/licensingservice:latest
+        name: licensingservice
+        env:
+          - name: PROFILE
+            value: "dev"
+          - name: CONFIGSERVER_URI
+            value: "http://configserver:8888"
+          - name: CONFIGSERVER_PORT
+            value: "8888"
+          - name: DATABASESERVER_PORT
+            value: "5432"
+        ports:
+        - containerPort: 8080
+          hostPort: 8180
