@@ -1,0 +1,34 @@
+databaseChangeLog:
+  - changeSet:
+      id: 1
+      author: artem.zheltyshev.98@gmail.com
+      changes:
+        - createTable:
+            tableName: licenses
+            columns:
+              - column:
+                  name: license_id
+                  type: text
+                  constraints:
+                    primaryKey: true
+              - column:
+                  name: organization_id
+                  type: text
+                  constraints:
+                    nullable: false
+              - column:
+                  name: description
+                  type: text
+              - column:
+                  name: product_name
+                  type: text
+                  constraints:
+                    nullable: false
+              - column:
+                  name: license_type
+                  type: text
+                  constraints:
+                    nullable: false
+              - column:
+                  name: comment
+                  type: text
